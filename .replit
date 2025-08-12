@@ -11,3 +11,19 @@ run = ["sh", "-c", "npm install && ng build && php -S 0.0.0.0:5000 -t dist/leave
 [env]
 PATH = "/home/runner/$REPL_SLUG/.config/npm/node_global/bin:/home/runner/$REPL_SLUG/node_modules/.bin"
 npm_config_prefix = "/home/runner/$REPL_SLUG/.config/npm/node_global"
+
+[workflows]
+runButton = "Start Angular Dev Server"
+
+[[workflows.workflow]]
+name = "Start Angular Dev Server"
+author = 46297465
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "ng serve --host 0.0.0.0 --port 4200"
