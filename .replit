@@ -1,8 +1,29 @@
-modules = ["php-8.2", "web"]
-run = "node index.js"
+
+modules = ["php-8.2", "web", "nodejs-20"]
+run = "npm install && ng serve --host 0.0.0.0 --port 4200"
 
 [nix]
 channel = "stable-25_05"
 
 [deployment]
-run = ["sh", "-c", "node index.js"]
+run = ["sh", "-c", "npm install && ng build && php -S 0.0.0.0:5000 -t dist/leave-management"]
+
+[env]
+PATH = "/home/runner/$REPL_SLUG/.config/npm/node_global/bin:/home/runner/$REPL_SLUG/node_modules/.bin"
+npm_config_prefix = "/home/runner/$REPL_SLUG/.config/npm/node_global"
+
+[workflows]
+runButton = "Start Angular Dev Server"
+
+[[workflows.workflow]]
+name = "Start Angular Dev Server"
+author = 46297465
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "ng serve --host 0.0.0.0 --port 4200"
