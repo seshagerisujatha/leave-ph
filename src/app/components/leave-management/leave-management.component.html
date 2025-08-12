@@ -1,0 +1,6 @@
+<select class="form-control" [(ngModel)]="newLeave.leave_type" required>
+          <option value="">Select Leave Type</option>
+          <option *ngFor="let type of leaveTypes" [value]="type.leavetype">
+            {{type.leavetype}}
+          </option>
+        </select>

@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -28,8 +27,12 @@ export class LeaveService {
     return this.http.put<LeaveResponse>(`${this.apiUrl}/update.php?id=${id}`, leave);
   }
 
-  deleteLeave(id: number): Observable<LeaveResponse> {
-    return this.http.delete<LeaveResponse>(`${this.apiUrl}/delete.php?id=${id}`);
+  deleteLeave(leaveId: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/leave/delete.php?id=${leaveId}`);
+  }
+
+  getLeaveTypes(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/leave/types.php`);
   }
 
   approveLeave(id: number, remarks: string): Observable<LeaveResponse> {
